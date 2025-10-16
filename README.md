@@ -93,6 +93,3 @@ The pipeline will:
 1. Fork the repository and create a feature branch.
 2. Ensure linting/tests pass (add tests if introducing new logic).
 3. Open a pull request summarizing the change and its impact.
-
-## License
-No explicit license file is present. Please contact the repository owner if you plan to use this code in production or redistribute derivations.
