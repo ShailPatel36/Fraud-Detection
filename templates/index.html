@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Insurance Fraud Detector</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: light;
+			--brand: #1c4e80;
+			--brand-accent: #45a6ff;
+			--bg: #f5f7fb;
+			--card-bg: #ffffff;
+			--text: #1a1f2b;
+			--muted: #5f6b85;
+			--border: #dce1ec;
+			--success: #15b374;
+			--error: #d64545;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			background: radial-gradient(circle at top left, #e8f0ff, var(--bg));
+			font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			color: var(--text);
+			display: flex;
+			flex-direction: column;
+		}
+
+		header {
+			padding: 24px 32px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		header h1 {
+			margin: 0;
+			font-size: 1.75rem;
+			font-weight: 700;
+			color: var(--brand);
+		}
+
+		header span {
+			font-size: 0.95rem;
+			color: var(--muted);
+		}
+
+		main {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px;
+		}
+
+		.card {
+			display: grid;
+			gap: 32px;
+			background: var(--card-bg);
+			border-radius: 18px;
+			box-shadow: 0 20px 45px rgba(28, 78, 128, 0.12);
+			padding: 36px;
+			max-width: 1000px;
+			width: 100%;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		}
+
+		.card section h2 {
+			margin: 0 0 12px;
+			font-size: 1.4rem;
+		}
+
+		.card section p {
+			margin: 0 0 24px;
+			color: var(--muted);
+			line-height: 1.6;
+		}
+
+		label {
+			display: block;
+			font-weight: 600;
+			margin-bottom: 8px;
+		}
+
+		input[type="text"] {
+			width: 100%;
+			padding: 12px 14px;
+			border-radius: 10px;
+			border: 1px solid var(--border);
+			font-size: 1rem;
+			color: var(--text);
+			background: #fdfdff;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		input[type="text"]:focus {
+			outline: none;
+			border-color: var(--brand-accent);
+			box-shadow: 0 0 0 3px rgba(69, 166, 255, 0.25);
+		}
+
+		.actions {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		button {
+			border: none;
+			border-radius: 999px;
+			padding: 12px 20px;
+			font-size: 0.95rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+		}
+
+		button.primary {
+			background: var(--brand);
+			color: #fff;
+			box-shadow: 0 10px 25px rgba(28, 78, 128, 0.2);
+		}
+
+		button.secondary {
+			background: #eef3ff;
+			color: var(--brand);
+		}
+
+		button:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 14px 28px rgba(28, 78, 128, 0.22);
+		}
+
+		button.secondary:hover {
+			box-shadow: 0 10px 24px rgba(28, 78, 128, 0.12);
+		}
+
+		.result {
+			border-radius: 14px;
+			border: 1px solid var(--border);
+			padding: 18px;
+			background: #f9fbff;
+			min-height: 140px;
+			overflow-y: auto;
+			white-space: pre-wrap;
+			font-size: 0.95rem;
+		}
+
+		.result.is-empty {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--muted);
+			font-style: italic;
+		}
+
+		.status {
+			margin-top: 16px;
+			font-size: 0.9rem;
+			font-weight: 600;
+		}
+
+		.status.success {
+			color: var(--success);
+		}
+
+		.status.error {
+			color: var(--error);
+		}
+
+		footer {
+			text-align: center;
+			padding: 20px 16px 32px;
+			color: var(--muted);
+			font-size: 0.85rem;
+		}
+
+		#loading {
+			position: fixed;
+			inset: 0;
+			background: rgba(246, 248, 255, 0.75);
+			display: grid;
+			place-items: center;
+			backdrop-filter: blur(2px);
+			transition: opacity 0.2s ease;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		#loading.is-visible {
+			opacity: 1;
+			pointer-events: all;
+		}
+
+		.spinner {
+			width: 56px;
+			height: 56px;
+			border-radius: 50%;
+			border: 5px solid rgba(28, 78, 128, 0.12);
+			border-top-color: var(--brand);
+			animation: spin 0.9s linear infinite;
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
+		@media (max-width: 600px) {
+			header {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 8px;
+			}
+
+			header h1 {
+				font-size: 1.5rem;
+			}
+
+			.card {
+				padding: 28px 22px;
+			}
+
+			button {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Insurance Fraud Detector</h1>
+		<span>Upload a batch file or use the prepared sample to predict instantly.</span>
+	</header>
+
+	<main>
+		<div class="card">
+			<section>
+				<h2>Run Predictions</h2>
+				<p>Provide a CSV file path or start with the curated prediction set. Results appear on the right once the model finishes.</p>
+				<label for="csvfile">CSV file path</label>
+				<input type="text" id="csvfile" name="csvfile" placeholder="Example: C:\data\prediction_batch\claims.csv" required>
+				<div class="actions">
+					<button class="primary" id="customfile">Predict From File</button>
+					<button class="secondary" id="defaultfile" data-path="Prediction_Batch_files">Use Sample Dataset</button>
+				</div>
+				<div class="status" id="status" aria-live="polite"></div>
+			</section>
+			<section>
+				<h2>Results</h2>
+				<p>Predictions and system messages appear below. Copy or download the generated output file from the path provided.</p>
+				<div class="result is-empty" id="result">No predictions yet. Run the model to see output.</div>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		Built for quick experimentation and monitoring—tailor this UI to match your production workflow.
+	</footer>
+
+	<div id="loading" role="status" aria-live="assertive">
+		<div class="spinner" aria-hidden="true"></div>
+	</div>
+
+	<script>
+		const customButton = document.getElementById("customfile");
+		const defaultButton = document.getElementById("defaultfile");
+		const csvInput = document.getElementById("csvfile");
+		const resultBox = document.getElementById("result");
+		const statusLine = document.getElementById("status");
+		const loadingOverlay = document.getElementById("loading");
+
+		const setLoading = (isLoading) => {
+			loadingOverlay.classList.toggle("is-visible", isLoading);
+		};
+
+		const showStatus = (message, type) => {
+			statusLine.textContent = message;
+			statusLine.classList.remove("success", "error");
+			if (type) {
+				statusLine.classList.add(type);
+			}
+		};
+
+		const showResult = (text) => {
+			resultBox.textContent = text.trim() || "No response content.";
+			resultBox.classList.toggle("is-empty", resultBox.textContent.length === 0);
+		};
+
+		const submitPrediction = async (path) => {
+			if (!path) {
+				showStatus("Please provide a valid file path before predicting.", "error");
+				return;
+			}
+
+			setLoading(true);
+			showStatus("Running prediction…", null);
+
+			try {
+				const response = await fetch("/predict", {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json"
+					},
+					body: JSON.stringify({ filepath: path })
+				});
+
+				const text = await response.text();
+				if (!response.ok) {
+					showStatus(`Prediction failed (${response.status})`, "error");
+				} else {
+					showStatus("Prediction complete. Review the response below.", "success");
+				}
+				showResult(text);
+			} catch (error) {
+				console.error(error);
+				showResult(error.message);
+				showStatus("Unable to reach the prediction service.", "error");
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		customButton.addEventListener("click", (event) => {
+			event.preventDefault();
+			submitPrediction(csvInput.value.trim());
+		});
+
+		defaultButton.addEventListener("click", (event) => {
+			event.preventDefault();
+			const path = defaultButton.getAttribute("data-path");
+			submitPrediction(path);
+		});
+	</script>
+</body>
+</html>

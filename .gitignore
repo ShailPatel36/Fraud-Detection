@@ -1,0 +1,86 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.python-version
+
+# IDE / editor settings
+.idea/
+.vscode/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+*.egg
+
+# Pip installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Logs and databases
+*.log
+*.sqlite
+*.sqlite3
+*.db
+flask_monitoringdashboard.db
+Prediction_Logs/
+Training_Logs/
+application_logging/
+
+# Generated outputs and temporary data
+Prediction_Output_File/
+Prediction_Database/
+Prediction_Raw_Files_Validated/
+PredictionArchivedBadData/
+TrainingArchiveBadData/
+Training_Database/
+Training_Raw_files_validated/
+Prediction_FileFromDB/
+Training_FileFromDB/
+
+# System files
+.DS_Store
+Thumbs.db
