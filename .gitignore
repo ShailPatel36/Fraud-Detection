@@ -66,17 +66,22 @@ coverage.xml
 *.sqlite3
 *.db
 flask_monitoringdashboard.db
-Prediction_Logs/
-Training_Logs/
-application_logging/
+# The app needs these folders to exist, so keep them but not their contents
+Prediction_Logs/*
+Training_Logs/*
+!Prediction_Logs/.gitkeep
+!Training_Logs/.gitkeep
 
 # Generated outputs and temporary data
-Prediction_Output_File/
-Prediction_Database/
+Prediction_Output_File/*
+!Prediction_Output_File/.gitkeep
+Prediction_Database/*
+!Prediction_Database/.gitkeep
 Prediction_Raw_Files_Validated/
 PredictionArchivedBadData/
 TrainingArchiveBadData/
-Training_Database/
+Training_Database/*
+!Training_Database/.gitkeep
 Training_Raw_files_validated/
 Prediction_FileFromDB/
 Training_FileFromDB/

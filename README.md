@@ -36,7 +36,7 @@ fraudDetection/
 ### Installation
 ```bash
 git clone https://github.com/ShailPatel36/Fraud-Detection.git
-cd Fraud-Detection/code/fraudDetection
+cd Fraud-Detection
 python -m venv .venv        # optional but recommended
 .venv\Scripts\activate      # Windows
 # source .venv/bin/activate # macOS / Linux
